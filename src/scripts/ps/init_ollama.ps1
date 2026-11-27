@@ -14,3 +14,4 @@ $env:OLLAMA_MAX_LOADED_MODELS = "1"
 $env:OLLAMA_KEEP_ALIVE = "-1"
 
 ollama serve qwen3.8:27b
+ollama run qwen3.8:27b

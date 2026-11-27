@@ -1,0 +1,12 @@
+# Define the URL and payload
+$url = "http://192.168.1.149:11434/api/generate"
+$body = @{
+    model = "qwen3.8:27b"
+    prompt = "Explain quantum computing in simple terms"
+} | ConvertTo-Json -Depth 10
+
+# Send the POST request
+$response = Invoke-RestMethod -Uri $url -Method Post -Body $body -ContentType "application/json"
+
+# Output the response
+$response

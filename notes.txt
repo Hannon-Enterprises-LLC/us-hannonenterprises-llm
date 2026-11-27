@@ -1,0 +1,24 @@
+PS C:\working\github\us-hannonenterprises-llm\src\scripts\ps> ollama run qwen3.8:27b
+>>> What is the capital of England?
+Thinking...
+The user is asking about the capital of England. This is a straightforward factual question.
+The capital of England is London.
+...done thinking.
+
+ollama run qwen3.8:27b
+ollama list 
+qwen3.8:27b    aaee06c39dcf    17 GB    28 hours ago    
+$env:OLLAMA_HOST="0.0.0.0:11434"
+ollama serve
+
+ollama serve
+Error: listen tcp 0.0.0.0:11434: bind: Only one usage of each socket address
+ (protocol/network address/port) is normally permitted.
+ ipconfig
+ IPv4 Address. . . . . . . . . . . : 192.168.1.149
+
+ curl http://192.168.1.149:11434/api/generate \
+-d '{
+  "model": "qwen3.8:27b",
+  "prompt": "Explain quantum computing in simple terms"
+}'
