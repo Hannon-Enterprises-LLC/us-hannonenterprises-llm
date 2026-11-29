@@ -22,3 +22,72 @@ Error: listen tcp 0.0.0.0:11434: bind: Only one usage of each socket address
   "model": "qwen3.8:27b",
   "prompt": "Explain quantum computing in simple terms"
 }'
+
+powershell -ExecutionPolicy Bypass -File "C:\working\github\us-hannonenterprises-llm\src\scripts\ps\test_ollama.ps1"
+
+dotnet build us.hannonenterprises.llc.sln
+dotnet test us.hannonenterprises.llc.sln
+
+./test_ollama.sh
+curl.exe http://192.168.1.149:11434/api/tags
+
+patri@patrickslaptop UCRT64 /c/working/github/us-hannonenterprises-llm/src/scripts/bash (main)
+$ curl.exe http://192.168.1.149:11434/api/tags
+{"models":[{"name":"qwen3.8:27b","model":"qwen3.8:27b","modified_at":"2026-11-26T13:15:13.9360243-06:00","size":17741872154,"digest":"aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813","details":{"parent_model":"qwen3.8:27b-q4_K_M","format":"gguf","family":"qwen35","families":["qwen35"],"parameter_size":"27.3B","quantization_level":"Q4_K_M","context_length":262144,"embedding_length":5120,"runner":"llamacpp"},"capabilities":["completion","vision","tools","thinking"]}]}
+
+Connect VS Code Chat to your Ollama server using the base URL http://192.168.1.149:11434.
+1. In VS Code, press Ctrl+Shift+X and install the official Ollama extension. It requires VS Code 1.127 or newer. GitHub
+2. Press Ctrl+Shift+P, run Preferences: Open User Settings (JSON), and add this setting inside the existing braces. GitHub
+"ollama.endpoint": "http://192.168.1.149:11434"
+
+If the response lists qwen3.8:27b but the picker still doesn’t show it,
+run Ollama: Diagnose Models and check the Ollama output channel.
+
+VS Code returned 0 Ollama language model(s).
+Direct Ollama API is inspecting the most recently resolved provider group at http://192.168.1.149:11434.
+Direct Ollama API failed at http://192.168.1.149:11434: This operation was aborted
+Could not inspect loaded Ollama models at http://192.168.1.149:11434: This operation was aborted
+
+
+- ollama-models/qwen3.8:27b (qwen3.8:27b)
+VS Code returned 1 Ollama language model(s).
+Thinking settings for http://192.168.1.149:11434/:
+- qwen3.8:27b: supported values: [false, "low", "medium", "xhigh"]; server-advertised default: "medium"; configured override: none; think will be omitted to use server default
+Direct Ollama API is inspecting the most recently resolved provider group at http://192.168.1.149:11434/api/generate.
+Direct Ollama API failed at http://192.168.1.149:11434/api/generate: Ollama /api/generate/api/tags failed with HTTP 404: 404 page not found
+Could not inspect loaded Ollama models at http://192.168.1.149:11434/api/generate: Ollama /api/generate/api/ps failed with HTTP 404: 404 page not found
+
+Verified both diagnostic endpoints respond and the model is available. 
+Run Ollama: Refresh Models, then Ollama: Diagnose Models again.
+
+ qwen3.8:27b: supported values: [false, "low", "medium", "xhigh"]; server-advertised default: "medium"; configured override: none; think will be omitted to use server default
+Direct Ollama API is inspecting the most recently resolved provider group at http://192.168.1.149:11434.
+Direct Ollama API returned 1 model(s).
+- qwen3.8:27b
+No local models are currently loaded. Send a prompt to a local Ollama model, then rerun `Ollama: Diagnose Models`.
+
+Verified both diagnostic endpoints respond and the model is available. 
+Run Ollama: Refresh Models, then Ollama: Diagnose Models again.
+
+If it’s absent from the models list, run Developer: Reload Window, then check again.
+
+curl -X POST http://192.168.1.149:11434/api/pull -d '{"name":"qwen3.8:27b"}'
+
+ollama pull qwen3.8:27b
+ollama run qwen3.8:27b
+Type model and select "Select Language Model" or "Chat: Focus on the Chat View"
+
+"chat.defaultLanguageModel": "ollama-models/Ollama/qwen3.8:27b",
+"ollama.enabled": true
+Ctrl+Shift+P > "Chat: Clear Chat History"
+Ctrl+Shift+P > "Models: Show Available Models"
+
+- ollama-models/qwen3.8:27b (qwen3.8:27b)
+- ollama-models/qwen3.8:27b (qwen3.8:27b)
+VS Code returned 2 Ollama language model(s).
+Thinking settings for http://192.168.1.149:11434/:
+- qwen3.8:27b: supported values: [false, "low", "medium", "xhigh"]; server-advertised default: "medium"; configured override: none; think will be omitted to use server default
+Direct Ollama API is inspecting the most recently resolved provider group at http://192.168.1.149:11434.
+Direct Ollama API returned 1 model(s).
+- qwen3.8:27b
+No local models are currently loaded. Send a prompt to a local Ollama model, then rerun `Ollama: Diagnose Models`.
