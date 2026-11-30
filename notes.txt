@@ -22,3 +22,56 @@ Error: listen tcp 0.0.0.0:11434: bind: Only one usage of each socket address
   "model": "qwen3.8:27b",
   "prompt": "Explain quantum computing in simple terms"
 }'
+
+C:\Users\Administrator\AppData\Local\Ollama\
+Get-Content "C:\Users\Administrator\AppData\Local\Ollama\server.log" -Tail 50 -Wait
+tail -f /c/Users/Administrator/AppData/Local/Ollama/server.log
+
+    "terminal.integrated.defaultProfile.windows": "Git Bash",
+ curl http://192.168.1.149:11434/api/tags
+
+                                                                                                    
+StatusCode        : 200                                                                             
+StatusDescription : OK                                                                              
+Content           : {"models":[{"name":"qwen3.8:27b","model":"qwen3.8:27b","modified_at":"2026-11-2 
+                    9T15:13:40.0513379-06:00","size":17741872154,"digest":"aaee06c39dcf2437cde03699
+                    8d960e1fc1494b8191be7cc9657d01e509097813",...
+RawContent        : HTTP/1.1 200 OK
+                    Content-Length: 487
+                    Content-Type: application/json; charset=utf-8
+                    Date: Mon, 30 Nov 2026 12:23:15 GMT
+
+                    {"models":[{"name":"qwen3.8:27b","model":"qwen3.8:27b","modified_at":"2026-1...
+Forms             : {}
+Headers           : {[Content-Length, 487], [Content-Type, application/json; charset=utf-8], 
+                    [Date, Mon, 30 Nov 2026 12:23:15 GMT]}
+Images            : {}
+InputFields       : {}
+Links             : {}
+ParsedHtml        : mshtml.HTMLDocumentClass
+RawContentLength  : 487
+#load the model
+ollama run qwen3.8:27b
+#check the model is loading
+ollama ps
+
+PS C:\git_hub> ollama ps
+NAME           ID              SIZE     PROCESSOR          CONTEXT    RUNNER      UNTIL   
+
+qwen3.8:27b    aaee06c39dcf    26 GB    57%/43% CPU/GPU    262144     llamacpp    3 minutes from now  
+taskkill /F /IM ollama.exe 
+
+8K context ≈ 6,000 words
+32K context ≈ 24,000 words
+64K context ≈ 48,000-50,000 words
+256K context ≈ 200,000+ words
+
+taskkill /F /IM ollama.exe
+Start-Process ollama
+
+ollama pull qwen2.5-coder:7b
+pulling manifest
+pulling 60e05f210007:  11% ▕███                              ▏ 517 MB/4.7 GB   11 MB/s   5m49s
+
+ollama run qwen3.8:27b
+ollama ps
