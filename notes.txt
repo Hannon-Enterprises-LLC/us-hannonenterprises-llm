@@ -23,55 +23,99 @@ Error: listen tcp 0.0.0.0:11434: bind: Only one usage of each socket address
   "prompt": "Explain quantum computing in simple terms"
 }'
 
-C:\Users\Administrator\AppData\Local\Ollama\
-Get-Content "C:\Users\Administrator\AppData\Local\Ollama\server.log" -Tail 50 -Wait
-tail -f /c/Users/Administrator/AppData/Local/Ollama/server.log
+powershell -ExecutionPolicy Bypass -File "C:\working\github\us-hannonenterprises-llm\src\scripts\ps\test_ollama.ps1"
 
-    "terminal.integrated.defaultProfile.windows": "Git Bash",
- curl http://192.168.1.149:11434/api/tags
+dotnet build us.hannonenterprises.llc.sln
+dotnet test us.hannonenterprises.llc.sln
 
-                                                                                                    
-StatusCode        : 200                                                                             
-StatusDescription : OK                                                                              
-Content           : {"models":[{"name":"qwen3.8:27b","model":"qwen3.8:27b","modified_at":"2026-11-2 
-                    9T15:13:40.0513379-06:00","size":17741872154,"digest":"aaee06c39dcf2437cde03699
-                    8d960e1fc1494b8191be7cc9657d01e509097813",...
-RawContent        : HTTP/1.1 200 OK
-                    Content-Length: 487
-                    Content-Type: application/json; charset=utf-8
-                    Date: Mon, 30 Nov 2026 12:23:15 GMT
+./test_ollama.sh
+curl.exe http://192.168.1.149:11434/api/tags
 
-                    {"models":[{"name":"qwen3.8:27b","model":"qwen3.8:27b","modified_at":"2026-1...
-Forms             : {}
-Headers           : {[Content-Length, 487], [Content-Type, application/json; charset=utf-8], 
-                    [Date, Mon, 30 Nov 2026 12:23:15 GMT]}
-Images            : {}
-InputFields       : {}
-Links             : {}
-ParsedHtml        : mshtml.HTMLDocumentClass
-RawContentLength  : 487
-#load the model
+patri@patrickslaptop UCRT64 /c/working/github/us-hannonenterprises-llm/src/scripts/bash (main)
+$ curl.exe http://192.168.1.149:11434/api/tags
+{"models":[{"name":"qwen3.8:27b","model":"qwen3.8:27b","modified_at":"2026-11-26T13:15:13.9360243-06:00","size":17741872154,"digest":"aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813","details":{"parent_model":"qwen3.8:27b-q4_K_M","format":"gguf","family":"qwen35","families":["qwen35"],"parameter_size":"27.3B","quantization_level":"Q4_K_M","context_length":262144,"embedding_length":5120,"runner":"llamacpp"},"capabilities":["completion","vision","tools","thinking"]}]}
+
+Connect VS Code Chat to your Ollama server using the base URL http://192.168.1.149:11434.
+1. In VS Code, press Ctrl+Shift+X and install the official Ollama extension. It requires VS Code 1.127 or newer. GitHub
+2. Press Ctrl+Shift+P, run Preferences: Open User Settings (JSON), and add this setting inside the existing braces. GitHub
+"ollama.endpoint": "http://192.168.1.149:11434"
+
+If the response lists qwen3.8:27b but the picker still doesn’t show it,
+run Ollama: Diagnose Models and check the Ollama output channel.
+
+VS Code returned 0 Ollama language model(s).
+Direct Ollama API is inspecting the most recently resolved provider group at http://192.168.1.149:11434.
+Direct Ollama API failed at http://192.168.1.149:11434: This operation was aborted
+Could not inspect loaded Ollama models at http://192.168.1.149:11434: This operation was aborted
+
+
+- ollama-models/qwen3.8:27b (qwen3.8:27b)
+VS Code returned 1 Ollama language model(s).
+Thinking settings for http://192.168.1.149:11434/:
+- qwen3.8:27b: supported values: [false, "low", "medium", "xhigh"]; server-advertised default: "medium"; configured override: none; think will be omitted to use server default
+Direct Ollama API is inspecting the most recently resolved provider group at http://192.168.1.149:11434/api/generate.
+Direct Ollama API failed at http://192.168.1.149:11434/api/generate: Ollama /api/generate/api/tags failed with HTTP 404: 404 page not found
+Could not inspect loaded Ollama models at http://192.168.1.149:11434/api/generate: Ollama /api/generate/api/ps failed with HTTP 404: 404 page not found
+
+Verified both diagnostic endpoints respond and the model is available. 
+Run Ollama: Refresh Models, then Ollama: Diagnose Models again.
+
+ qwen3.8:27b: supported values: [false, "low", "medium", "xhigh"]; server-advertised default: "medium"; configured override: none; think will be omitted to use server default
+Direct Ollama API is inspecting the most recently resolved provider group at http://192.168.1.149:11434.
+Direct Ollama API returned 1 model(s).
+- qwen3.8:27b
+No local models are currently loaded. Send a prompt to a local Ollama model, then rerun `Ollama: Diagnose Models`.
+
+Verified both diagnostic endpoints respond and the model is available. 
+Run Ollama: Refresh Models, then Ollama: Diagnose Models again.
+
+If it’s absent from the models list, run Developer: Reload Window, then check again.
+
+curl -X POST http://192.168.1.149:11434/api/pull -d '{"name":"qwen3.8:27b"}'
+
+ollama pull qwen3.8:27b
 ollama run qwen3.8:27b
-#check the model is loading
-ollama ps
+Type model and select "Select Language Model" or "Chat: Focus on the Chat View"
 
-PS C:\git_hub> ollama ps
-NAME           ID              SIZE     PROCESSOR          CONTEXT    RUNNER      UNTIL   
+"chat.defaultLanguageModel": "ollama-models/Ollama/qwen3.8:27b",
+"ollama.enabled": true
+Ctrl+Shift+P > "Chat: Clear Chat History"
+Ctrl+Shift+P > "Models: Show Available Models"
 
-qwen3.8:27b    aaee06c39dcf    26 GB    57%/43% CPU/GPU    262144     llamacpp    3 minutes from now  
-taskkill /F /IM ollama.exe 
+- ollama-models/qwen3.8:27b (qwen3.8:27b)
+- ollama-models/qwen3.8:27b (qwen3.8:27b)
+VS Code returned 2 Ollama language model(s).
+Thinking settings for http://192.168.1.149:11434/:
+- qwen3.8:27b: supported values: [false, "low", "medium", "xhigh"]; server-advertised default: "medium"; configured override: none; think will be omitted to use server default
+Direct Ollama API is inspecting the most recently resolved provider group at http://192.168.1.149:11434.
+Direct Ollama API returned 1 model(s).
+- qwen3.8:27b
+No local models are currently loaded. Send a prompt to a local Ollama model, then rerun `Ollama: Diagnose Models`.
 
-8K context ≈ 6,000 words
-32K context ≈ 24,000 words
-64K context ≈ 48,000-50,000 words
-256K context ≈ 200,000+ words
+Ollama request failed for qwen3.8:27b: fetch failed: Headers Timeout Error
+Sending chat request to qwen3.8:27b at http://192.168.1.149:11434.
+Ollama request failed for qwen3.8:27b: fetch failed: Headers Timeout Error
+Sending chat request to qwen3.8:27b at http://192.168.1.149:11434.
+Ollama request failed for qwen3.8:27b: fetch failed: Headers Timeout Error
+Sending chat request to qwen3.8:27b at http://192.168.1.149:11434.
+Ollama request failed for qwen3.8:27b: fetch failed: Headers Timeout Error
+Ollama request failed for qwen3.8:27b: fetch failed: Headers Timeout Error
 
-taskkill /F /IM ollama.exe
-Start-Process ollama
+how do I check ollama is using the graphics card
+nvidia-smi -l 1
+
+nvidia-smi -l 1
+nvidia-smi : The term 'nvidia-smi' is not recognized as the name of a cmdlet, function, script file, or 
+operable program. Check the spelling of the name, or if a path was included, verify that the path is correct 
+and try again.
+At line:1 char:1
++ nvidia-smi -l 1
++ ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (nvidia-smi:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+Get-CimInstance Win32_VideoController | Select-Object Name
 
 ollama pull qwen2.5-coder:7b
-pulling manifest
-pulling 60e05f210007:  11% ▕███                              ▏ 517 MB/4.7 GB   11 MB/s   5m49s
 
-ollama run qwen3.8:27b
-ollama ps
+ollama run qwen2.5-coder:7b
