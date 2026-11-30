@@ -4,6 +4,8 @@ ollama run qwen3.8:27b
 ollama serve qwen3.8:27b
 ollama run qwen3.8:27b
 irm https://ollama.com/install.ps1 | iex
+ollama pull qwen2.5-coder:7b
+ollama run qwen2.5-coder:7b
 #>
 
 
